@@ -1,0 +1,226 @@
+/* ==========================================================================
+   SKY RINK — Standalone Printable E-Ticket Stylesheet (F-30 / F-29 / CSP)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #F5F8FB;
+    color: #172B3A;
+}
+
+.toolbar {
+    max-width: 520px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid #94A3B8;
+    background: #FFFFFF;
+    color: #172B3A;
+}
+
+.btn:focus-visible {
+    outline: 3px solid #1D5B8A;
+    outline-offset: 2px;
+}
+
+.btn-dark {
+    background: #102A43;
+    border-color: #102A43;
+    color: #FFFFFF;
+}
+
+.btn-dark:hover {
+    background: #0B1F33;
+}
+
+.ticket {
+    max-width: 520px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.ticket-head {
+    background: #0B1F33;
+    color: #FFFFFF;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #DCEFFA;
+    font-weight: 600;
+}
+
+.code {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.status-pill {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #E9F6F1;
+    color: #166534;
+    border: 1px solid #BFE5D7;
+    white-space: nowrap;
+}
+
+.status-pill.used {
+    background: #F1F5F9;
+    color: #475569;
+    border-color: #CBD5E1;
+}
+
+.qr-wrap {
+    padding: 24px;
+    text-align: center;
+    border-bottom: 2px dashed #CBD5E1;
+}
+
+.qr-wrap img {
+    width: 210px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    display: inline-block;
+    border: 1px solid #E5ECF2;
+    border-radius: 10px;
+    padding: 8px;
+    background: #FFFFFF;
+}
+
+.token-note {
+    font-size: 12px;
+    color: #4B5E73;
+    margin-top: 10px;
+}
+
+.meta {
+    padding: 20px 24px;
+}
+
+.meta table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.meta th,
+.meta td {
+    padding: 8px 0;
+    border-bottom: 1px solid #EEF2F6;
+    vertical-align: top;
+}
+
+.meta tr:last-child th,
+.meta tr:last-child td {
+    border-bottom: none;
+}
+
+.meta th {
+    color: #4B5E73;
+    width: 42%;
+    font-weight: 500;
+    text-align: left;
+}
+
+.meta td {
+    font-weight: 600;
+    text-align: right;
+    color: #0B1F33;
+}
+
+.foot {
+    background: #F8FAFC;
+    padding: 12px 24px;
+    font-size: 12px;
+    color: #4B5E73;
+    border-top: 1px solid #E5ECF2;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+    .toolbar {
+        flex-wrap: wrap;
+    }
+    .ticket-head,
+    .qr-wrap,
+    .meta {
+        padding: 16px;
+    }
+    .meta th,
+    .meta td {
+        font-size: 13px;
+    }
+}
+
+@media print {
+    @page {
+        margin: 12mm;
+    }
+    body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+    }
+    .toolbar {
+        display: none !important;
+    }
+    .ticket {
+        border: 1px solid #475569;
+        box-shadow: none;
+        max-width: 100%;
+        width: 100%;
+        border-radius: 6px;
+        break-inside: avoid;
+    }
+    .ticket-head {
+        background: #0B1F33 !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .status-pill,
+    .foot {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .qr-wrap img {
+        width: 190px;
+        height: 190px;
+    }
+}
